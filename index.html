@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cesar Oliveira — Senior Talent Acquisition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f2ed;
+      --surface: #ffffff;
+      --surface2: #edeae4;
+      --border: #ddd9d0;
+      --accent: #1a3a6b;
+      --accent2: #2e6fd4;
+      --accent-light: #e8eef8;
+      --accent-light2: #d0e0f7;
+      --text: #1a1a1a;
+      --muted: #7a7570;
+      --tag-bg: #e8eef8;
+      --tag-text: #1a3a6b;
+      --green: #0e6644;
+      --green-bg: #e6f4ee;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 56px 28px 100px;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      margin-bottom: 52px;
+      animation: fadeUp .5s ease both;
+    }
+
+    .header-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 20px;
+      border: 1px solid #b8dece;
+      margin-bottom: 16px;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .3; }
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -.02em;
+      color: var(--accent);
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent2);
+    }
+
+    .tagline {
+      margin-top: 14px;
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 14.5px;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      align-self: start;
+      margin-top: 8px;
+      min-width: 200px;
+    }
+
+    .stat {
+      background: var(--surface);
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Fraunces', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      letter-spacing: .04em;
+      line-height: 1.3;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color .2s, color .2s, background .2s;
+      font-weight: 400;
+    }
+    .pill:hover { border-color: var(--accent2); color: var(--accent2); background: var(--accent-light); }
+    .pill svg { width: 13px; height: 13px; flex-shrink: 0; opacity: .7; }
+
+    /* ─── SECTION ─── */
+    section {
+      margin-bottom: 52px;
+      animation: fadeUp .5s ease both;
+    }
+    section:nth-child(2) { animation-delay: .08s; }
+    section:nth-child(3) { animation-delay: .16s; }
+    section:nth-child(4) { animation-delay: .24s; }
+    section:nth-child(5) { animation-delay: .32s; }
+    section:nth-child(6) { animation-delay: .40s; }
+    section:nth-child(7) { animation-delay: .48s; }
+
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ─── ABOUT ─── */
+    .about-text {
+      color: #3a3630;
+      font-weight: 300;
+      font-size: 15.5px;
+      line-height: 1.85;
+      max-width: 760px;
+    }
+    .about-text strong { color: var(--accent); font-weight: 600; }
+
+    /* ─── SKILLS ─── */
+    .skill-group { margin-bottom: 18px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+      font-weight: 500;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--accent-light2);
+      border-radius: 6px;
+      padding: 5px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background .2s, transform .15s;
+    }
+    .tag:hover { background: var(--accent-light2); transform: translateY(-1px); }
+    .tag.teal { background: #e6f4f1; color: #0d5c4a; border-color: #b8ddd6; }
+    .tag.teal:hover { background: #cdeee8; }
+    .tag.amber { background: #fdf3e6; color: #7a4a0a; border-color: #f0d4a8; }
+    .tag.amber:hover { background: #fae5c3; }
+
+    /* ─── EXPERIENCE ─── */
+    .job {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 0 20px;
+      padding-bottom: 40px;
+    }
+    .job:last-child { padding-bottom: 0; }
+
+    .job-line { display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
+    .job-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent2);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent2);
+      flex-shrink: 0;
+    }
+    .job-connector { width: 1px; flex: 1; background: var(--border); margin-top: 8px; }
+    .job:last-child .job-connector { display: none; }
+
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .job-card:hover { border-color: var(--accent-light2); box-shadow: 0 4px 20px rgba(26,58,107,.07); }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .job-company { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 600; color: var(--accent); }
+    .job-role { font-size: 13px; color: var(--accent2); font-weight: 500; margin-bottom: 12px; }
+    .job-period {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 11px;
+      white-space: nowrap;
+    }
+
+    .job-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+
+    .job-desc { color: #4a4640; font-size: 14px; line-height: 1.8; font-weight: 300; }
+    .job-desc ul { padding-left: 18px; margin: 4px 0; }
+    .job-desc ul li { margin-bottom: 3px; }
+
+    .job-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .highlight {
+      font-size: 12.5px;
+      background: var(--green-bg);
+      border: 1px solid #b8dece;
+      border-radius: 5px;
+      padding: 3px 10px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    /* ─── EDUCATION ─── */
+    .edu-grid { display: grid; gap: 12px; }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      transition: border-color .2s;
+    }
+    .edu-card:hover { border-color: var(--accent2); }
+    .edu-name { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 600; color: var(--accent); }
+    .edu-degree { font-size: 13px; color: var(--muted); margin-top: 3px; font-weight: 300; }
+    .edu-year {
+      font-size: 12px;
+      color: var(--accent2);
+      background: var(--accent-light);
+      border: 1px solid var(--accent-light2);
+      padding: 3px 11px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    /* ─── CERTS ─── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: #3a3630;
+      transition: border-color .2s;
+    }
+    .cert-item:hover { border-color: var(--accent2); }
+    .cert-item::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent2);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* ─── LANGUAGES ─── */
+    .lang-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .lang-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .lang-flag { font-size: 1.4rem; }
+    .lang-name { font-weight: 600; color: var(--accent); }
+    .lang-level { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 620px) {
+      .header-top { grid-template-columns: 1fr; }
+      .stats { min-width: unset; }
+      h1 { font-size: 2.4rem; }
+      .job-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="badge">Disponível para oportunidades</div>
+        <h1>Cesar <em>Oliveira</em></h1>
+        <p class="tagline">Senior Talent Acquisition · Tech &amp; Product Recruiting · Data-driven · AI &amp; Automation · João Pessoa, PB</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-value">10+</div><div class="stat-label">Anos de experiência</div></div>
+        <div class="stat"><div class="stat-value">94</div><div class="stat-label">Contrat. / ano</div></div>
+        <div class="stat"><div class="stat-value">18d</div><div class="stat-label">Time to hire</div></div>
+      </div>
+    </div>
+    <div class="contact-pills">
+      <a class="pill" href="tel:+5548999814738">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.02 2.22 2 2 0 012 .02h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        (48) 99981-4738
+      </a>
+      <a class="pill" href="mailto:cvcesaroliveira@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+        cvcesaroliveira@gmail.com
+      </a>
+      <a class="pill" href="https://www.linkedin.com/in/cesaro" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/cesaro
+      </a>
+    </div>
+  </header>
+
+  <!-- SOBRE -->
+  <section>
+    <div class="section-title">Sobre</div>
+    <p class="about-text">
+      Senior Talent Acquisition com <strong>mais de 10 anos de experiência com Recrutamento</strong>, sendo mais de <strong>6 anos em Tech &amp; Product Recruiting</strong> em ambientes SaaS B2B, fintech e tecnologia de alta escala. Especialista em: end-to-end recruiting (Engineering, Product, Strategy, Data, Leadership), hiring strategy e talent intelligence, data-driven recruiting e métricas de performance, stakeholder management com liderança sênior, talent sourcing estratégico e construção de pipelines, e <strong>AI aplicada ao recrutamento</strong> (automação, insights, eficiência).
+    </p>
+    <p class="about-text" style="margin-top:14px;">
+      Atuação como <strong>Talent Partner</strong> influenciando decisões de negócio, estrutura e crescimento organizacional. Experiência com uso intensivo de IA para otimização de processos, qualidade de contratação e escalabilidade. Pessoa com deficiência (PCD – TEA), atuando em ambientes de alta complexidade e performance.
+    </p>
+  </section>
+
+  <!-- COMPETÊNCIAS -->
+  <section>
+    <div class="section-title">Competências</div>
+    <div class="skill-group">
+      <div class="skill-group-label">Recruiting</div>
+      <div class="tags">
+        <span class="tag">Tech &amp; Product Recruiting</span>
+        <span class="tag">End-to-end Recruiting</span>
+        <span class="tag">Hiring Strategy</span>
+        <span class="tag">Talent Sourcing</span>
+        <span class="tag">Pipeline Management</span>
+        <span class="tag">Leadership Hiring</span>
+        <span class="tag">High-Volume Hiring</span>
+        <span class="tag">Candidate Experience</span>
+        <span class="tag">Entrevistas Estruturadas</span>
+        <span class="tag">Assessment</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Data &amp; AI</div>
+      <div class="tags">
+        <span class="tag teal">Data-Driven Recruiting</span>
+        <span class="tag teal">Talent Analytics</span>
+        <span class="tag teal">Talent Intelligence</span>
+        <span class="tag teal">AI &amp; Automação</span>
+        <span class="tag teal">Dashboards &amp; Reports</span>
+        <span class="tag teal">People Analytics</span>
+        <span class="tag teal">Funil de Recrutamento</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Estratégia &amp; Gestão</div>
+      <div class="tags">
+        <span class="tag amber">Stakeholder Management</span>
+        <span class="tag amber">Workforce Planning</span>
+        <span class="tag amber">Organizational Design</span>
+        <span class="tag amber">HRBP</span>
+        <span class="tag amber">Talent Partner</span>
+        <span class="tag amber">Recruiting Ops</span>
+        <span class="tag amber">Talent Management</span>
+        <span class="tag amber">Process Optimization</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section>
+    <div class="section-title">Experiência</div>
+
+    <div class="job">
+      <div class="job-line"><div class="job-dot"></div><div class="job-connector"></div></div>
+      <div class="job-card">
+        <div class="job-header">
+          <div><div class="job-company">Conta Azul</div><div class="job-role">Talent Acquisition</div></div>
+          <span class="job-period">fev 2025 – presente · Brasil</span>
+        </div>
+        <div class="job-desc">
+          Responsável por conduzir recrutamento end-to-end (full-cycle recruiting), atuando como Talent Partner junto às lideranças na definição de estratégias (Talent Strategy) e tomada de decisão baseada em dados.
+          <ul>
+            <li>End-to-end recruiting para Engenharia, Produto (PM e Design), Estratégia, Dados e lideranças (Leadership Hiring)</li>
+            <li>Atuação consultiva com stakeholders (Stakeholder Management) em decisões de hiring, incluindo C-Levels</li>
+            <li>Talent Sourcing estratégico e mapeamento de mercado (Talent Intelligence / Hunting)</li>
+            <li>Gestão de pipeline e otimização de funil de recrutamento (Pipeline &amp; Funnel Management)</li>
+            <li>Condução de entrevistas estruturadas e assessment</li>
+            <li>Melhoria contínua do processo com foco em candidate experience e eficiência operacional</li>
+          </ul>
+        </div>
+        <div class="job-section-label">Data &amp; AI</div>
+        <div class="job-desc">
+          <ul>
+            <li>Aplicação de IA para otimizar etapas do pipeline, apoiar avaliação de candidatos e priorização com base em dados</li>
+            <li>Estruturação de fluxos de recrutamento apoiados por IA, aumentando a previsibilidade de contratação e trazendo mais consistência na tomada de decisão entre stakeholders</li>
+            <li>Uso de Data-Driven Recruiting e Talent Analytics para suportar decisões de hiring com base em dados e comportamento do pipeline, incluindo priorização de vagas, definição de perfil e ajuste de estratégia conforme comportamento de mercado</li>
+            <li>Estruturação de dashboards e reports para liderança, suportando tomada de decisão em diferentes níveis da organização</li>
+            <li>Otimização de processos (Process Optimization) com foco em escalabilidade, consistência e eficiência operacional</li>
+          </ul>
+        </div>
+        <div class="job-highlights">
+          <span class="highlight">94 contratações em 12 meses</span>
+          <span class="highlight">95% SLA</span>
+          <span class="highlight">Early turnover 1,3%</span>
+          <span class="highlight">Time to hire médio 18 dias</span>
+          <span class="highlight">Managers · Sr. Managers · Heads</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-line"><div class="job-dot"></div><div class="job-connector"></div></div>
+      <div class="job-card">
+        <div class="job-header">
+          <div><div class="job-company">Ligo</div><div class="job-role">Talent Acquisition IT / HRBP</div></div>
+          <span class="job-period">jul 2023 – fev 2025 · Brasil</span>
+        </div>
+        <div class="job-desc">
+          Atuação híbrida em Talent Acquisition e Business Partner em ambiente de startup, com foco em estruturação organizacional, Talent Strategy e crescimento escalável. Responsável por recrutamento end-to-end para tecnologia e áreas estratégicas, além de atuação em temas de Workforce Planning, Organizational Design e Talent Management.
+          <ul>
+            <li>Atuação como Talent Partner junto às lideranças, executivos e C-Levels (Stakeholder Management)</li>
+            <li>Definição de Talent Strategy e Hiring Planning</li>
+            <li>Atuação em Workforce Planning e estrutura organizacional (Organizational Design)</li>
+            <li>Implementação de processos de Recruiting Operations (Recruiting Ops)</li>
+            <li>Talent Sourcing, Hunting e gestão de pipeline (Pipeline Management)</li>
+            <li>Participação na construção de iniciativas voltadas à atração e desenvolvimento de talentos em início de carreira em ambiente de startup</li>
+            <li>Apoio a decisões de performance, desenvolvimento e retenção</li>
+          </ul>
+        </div>
+        <div class="job-section-label">Data &amp; Process</div>
+        <div class="job-desc">
+          <ul>
+            <li>Implementação de Data-Driven Recruiting e cultura orientada a dados</li>
+            <li>Criação de dashboards e reports para tomada de decisão</li>
+            <li>Process Optimization e melhoria contínua de processos de recrutamento e RH</li>
+            <li>Implantação de sistemas e ferramentas para ganho de escala</li>
+          </ul>
+        </div>
+        <div class="job-highlights">
+          <span class="highlight">Estruturação da área de Pessoas</span>
+          <span class="highlight">Maturidade organizacional</span>
+          <span class="highlight">Eficiência operacional</span>
+          <span class="highlight">Integração RH &amp; negócio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-line"><div class="job-dot"></div><div class="job-connector"></div></div>
+      <div class="job-card">
+        <div class="job-header">
+          <div><div class="job-company">Mercado Livre</div><div class="job-role">Talent Acquisition IT</div></div>
+          <span class="job-period">mar 2021 – mar 2023 · Brasil</span>
+        </div>
+        <div class="job-desc">
+          Recrutamento em ambiente de alta escala LATAM.
+          <ul>
+            <li>Full-cycle recruiting para Engenharia, Dados, Segurança e Infra</li>
+            <li>Atuação em Tech Recruiting em ambiente de alta complexidade e escala LATAM</li>
+            <li>Gestão de múltiplas vagas simultâneas (High-Volume Hiring)</li>
+            <li>Parceria estratégica com stakeholders (Stakeholder Management)</li>
+            <li>Talent Sourcing e construção de pipelines (Talent Sourcing &amp; Pipeline Management)</li>
+            <li>Gestão de pipeline e otimização de funnel de recrutamento</li>
+          </ul>
+        </div>
+        <div class="job-section-label">Data &amp; Analytics</div>
+        <div class="job-desc">
+          <ul>
+            <li>Uso de Data-Driven Recruiting e Talent Analytics</li>
+            <li>Análise de pipeline e indicadores de performance</li>
+            <li>Criação de reports para liderança e suporte à tomada de decisão (Decision-making)</li>
+          </ul>
+        </div>
+        <div class="job-highlights">
+          <span class="highlight">Times no Brasil e LATAM</span>
+          <span class="highlight">Marketplace · Fintech · Fraud</span>
+          <span class="highlight">Alta escala</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-line"><div class="job-dot"></div><div class="job-connector"></div></div>
+      <div class="job-card">
+        <div class="job-header">
+          <div><div class="job-company">Ilha Service Tecnologia</div><div class="job-role">Analista de Recrutamento e Seleção</div></div>
+          <span class="job-period">mar 2019 – fev 2021 · Florianópolis, SC</span>
+        </div>
+        <div class="job-desc">
+          <ul>
+            <li>Atuação em contratações de tecnologia em nível nacional, apoiando diferentes projetos e clientes</li>
+            <li>Desenvolvimento de base sólida em Tech Recruiting, sourcing estratégico e gestão de pipeline</li>
+            <li>Contribuição para melhoria da eficiência dos processos seletivos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-line"><div class="job-dot"></div><div class="job-connector"></div></div>
+      <div class="job-card">
+        <div class="job-header">
+          <div><div class="job-company">Operatio Desenvolvimento Humano e Organizacional</div><div class="job-role">Consultor em Gestão de Pessoas</div></div>
+          <span class="job-period">jan 2017 – mar 2020 · Florianópolis, SC</span>
+        </div>
+        <div class="job-desc">
+          <ul>
+            <li>Apoio à estruturação e evolução de práticas de gestão de pessoas em diferentes empresas</li>
+            <li>Desenvolvimento de visão consultiva e abordagem orientada a solução</li>
+            <li>Fortalecimento de competências em recrutamento, diagnóstico e melhoria de processos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-line"><div class="job-dot"></div><div class="job-connector"></div></div>
+      <div class="job-card">
+        <div class="job-header">
+          <div><div class="job-company">Inovare Gestão Estratégica Integrada</div><div class="job-role">Analista de Recursos Humanos</div></div>
+          <span class="job-period">set 2014 – dez 2016 · Florianópolis, SC</span>
+        </div>
+        <div class="job-desc">
+          <ul>
+            <li>Contribuição para organização e profissionalização de práticas de RH em diferentes empresas</li>
+            <li>Desenvolvimento de base sólida em business partnering e atuação consultiva</li>
+            <li>Evolução em análise de processos, estrutura organizacional e gestão de pessoas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-line"><div class="job-dot"></div><div class="job-connector"></div></div>
+      <div class="job-card">
+        <div class="job-header">
+          <div><div class="job-company">Micro Floripa Informática</div><div class="job-role">Líder Técnico | Técnico em Informática</div></div>
+          <span class="job-period">jan 2009 – jul 2012 · Florianópolis, SC</span>
+        </div>
+        <div class="job-desc">
+          <ul>
+            <li>Desenvolvimento de base técnica sólida em tecnologia e infraestrutura</li>
+            <li>Experiência prática com ambientes e demandas de TI, contribuindo para maior assertividade futura em Tech Recruiting</li>
+            <li>Evolução para papel de liderança com responsabilidade sobre equipe e operações</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section>
+    <div class="section-title">Formação</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div>
+          <div class="edu-name">Fundação Getulio Vargas — FGV</div>
+          <div class="edu-degree">MBA · Pós-Graduado em Gestão de Pessoas</div>
+        </div>
+        <span class="edu-year">2013 – 2014</span>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-name">Universidade do Sul de Santa Catarina — UNISUL</div>
+          <div class="edu-degree">Bacharelado em Psicologia</div>
+        </div>
+        <span class="edu-year">2006 – 2012</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICAÇÕES -->
+  <section>
+    <div class="section-title">Certificações</div>
+    <div class="certs-grid">
+      <div class="cert-item">Gestão de Profissionais de Alto Desempenho</div>
+      <div class="cert-item">Gestão de Pessoas por Competências</div>
+      <div class="cert-item">Gestão em Recrutamento e Seleção</div>
+      <div class="cert-item">Recrutamento de Resultado</div>
+      <div class="cert-item">People Analytics e Planejamento Estratégico</div>
+    </div>
+  </section>
+
+  <!-- IDIOMAS -->
+  <section>
+    <div class="section-title">Idiomas</div>
+    <div class="lang-grid">
+      <div class="lang-card"><span class="lang-flag">🇧🇷</span><div><div class="lang-name">Português</div><div class="lang-level">Nativo</div></div></div>
+      <div class="lang-card"><span class="lang-flag">🇺🇸</span><div><div class="lang-name">Inglês</div><div class="lang-level">Professional Working</div></div></div>
+      <div class="lang-card"><span class="lang-flag">🇪🇸</span><div><div class="lang-name">Espanhol</div><div class="lang-level">Professional Working</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Cesar Oliveira · Senior Talent Acquisition · <a href="https://www.linkedin.com/in/cesaro" target="_blank" rel="noopener">linkedin.com/in/cesaro</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
